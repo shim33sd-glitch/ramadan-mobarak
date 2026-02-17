@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تهنئة رمضان لغاليين على قلبي ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Reem+Kufi:wght@500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #fff9f0; /* لون سكري مريح */
+            font-family: 'Cairo', sans-serif;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        /* زينة رمضان بتتحرك فوق */
+        .decor {
+            width: 100%;
+            height: 120px;
+            background: url('https://cdn-icons-png.flaticon.com/512/2319/2319910.png') repeat-x;
+            background-size: contain;
+            animation: moveDecor 10s linear infinite;
+        }
+
+        @keyframes moveDecor {
+            from { background-position: 0 0; }
+            to { background-position: 1000px 0; }
+        }
+
+        .container {
+            padding: 20px;
+            max-width: 600px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #d4a373;
+            font-family: 'Reem Kufi', sans-serif;
+            font-size: 2.5rem;
+            margin-top: 20px;
+        }
+
+        /* كارت الرسالة */
+        .message-box {
+            background: white;
+            border: 3px solid #d4a373;
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 30px;
+            min-height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: 0.5s;
+        }
+
+        #msgText {
+            font-size: 1.5rem;
+            color: #588157;
+            font-weight: bold;
+            line-height: 1.6;
+        }
+
+        /* زرار الفانوس */
+        .lantern-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: transform 0.3s;
+        }
+
+        .lantern-btn:hover { transform: scale(1.1) rotate(5deg); }
+        .lantern-btn img { width: 100px; }
+
+        .hint { color: #bc6c25; margin-top: 10px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="decor"></div>
+
+    <div class="container">
+        <h1>رمضان أحلى معاكم ✨</h1>
+        <p>يا أغلى الناس على قلبي (أهلي وصحابي)</p>
+
+        <div class="message-box" id="box">
+            <p id="msgText">اضغط على الفانوس لتظهر رسالة حب من شيماء لك ❤️</p>
+        </div>
+
+        <button class="lantern-btn" onclick="getNewMessage()">
+            <img src="https://cdn-icons-png.flaticon.com/512/2275/2275133.png" alt="فانوس">
+        </button>
+        <p class="hint">دوس على الفانوس!</p>
+    </div>
+
+    <script>
+        const messages = [
+            "أهلي عزوتي وسندي.. رمضان مبارك عليكم يا نور عيوني ❤️",
+            "صحابي الجدعان.. كل رمضان وإحنا سوا لآخر العمر 🌙",
+            "يا رب يجمعنا دايماً على الخير والضحكة الصافية.. رمضان كريم 🤲",
+            "أجمل ما في رمضان هو وجودكم جنبي.. كل سنة وأنتم طيبين ✨",
+            "اللهم بلغ أهلي وأصحابي رمضان وهم في أحسن حال.. بحبكم جداً ❤️"
+        ];
+
+        function getNewMessage() {
+            const box = document.getElementById('box');
+            const text = document.getElementById('msgText');
+            
+            // إضافة حركة خفيفة عند التغيير
+            box.style.transform = "scale(0.9)";
+            
+            setTimeout(() => {
+                const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+                text.innerText = randomMsg;
+                box.style.transform = "scale(1)";
+            }, 200);
+        }
+    </script>
+</body>
+</html>
